@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모아 개인정보처리방침</title>
+<link rel="icon" href="moa.png">
+<style>
+  :root { --ink: #3b2a1e; --soft: #6b5a4c; --mint: #e3f4ec; --card: #ffffff; --line: #cfe6da; --accent: #2f7d5b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+         color: var(--ink); background: var(--mint); line-height: 1.75; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+  .back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--accent); }
+  .back img { width: 32px; height: 32px; border-radius: 50%; }
+  h1 { font-size: 1.9rem; margin: 16px 0 4px; letter-spacing: -0.02em; }
+  .date { color: var(--soft); margin: 0 0 24px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 24px; margin-bottom: 14px; }
+  h2 { font-size: 1.08rem; margin: 0 0 8px; }
+  ul { margin: 0; padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  a { color: var(--accent); }
+  .en { color: var(--soft); font-size: .93rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./"><img src="moa.png" alt="">모아</a>
+  <h1>개인정보처리방침</h1>
+  <p class="date">시행일: 2026년 12월 12일</p>
+
+  <section>
+    <h2>1. 이 방침이 다루는 것</h2>
+    <p>모아는 디스코드 채널에 올린 파일을 구글 드라이브로 옮기고 링크를 남기는 봇입니다.
+       운영자가 자기 서버에 직접 띄워 자기 디스코드 서버에서만 쓰며, 공개 봇이 아닙니다.
+       이 방침은 모아가 어떤 정보를 어떻게 다루는지 설명합니다.</p>
+  </section>
+
+  <section>
+    <h2>2. 디스코드에서 다루는 정보</h2>
+    <ul>
+      <li>모아가 들어가 있는 채널과 스레드의 글을 읽습니다. 파일이 첨부된 글만 처리하고, 나머지 글에는 아무것도 하지 않습니다.</li>
+      <li>첨부 파일을 받아 구글 드라이브에 올립니다.</li>
+      <li>원래 글의 본문과 드라이브 링크를 담은 글을 같은 채널에 새로 쓰고, 파일이 모두 올라간 뒤에만 원본 글을 지웁니다.
+          모아가 쓰는 글은 아무도 멘션하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. 구글 드라이브에서 다루는 정보</h2>
+    <ul>
+      <li>모아는 <code>https://www.googleapis.com/auth/drive.file</code> 권한만 요청합니다.
+          이 권한으로는 모아가 직접 만든 폴더와 파일만 보고 다룰 수 있고, 드라이브의 다른 파일은 보지도 고치지도 못합니다.</li>
+      <li>모아는 운영자의 드라이브에 「Discord 파일」 폴더와 채널별 하위 폴더를 만들고, 그 안에 파일을 올립니다.</li>
+      <li>구글에서 받는 정보는 모아가 만든 폴더·파일의 ID와 링크뿐입니다.</li>
+      <li>올린 파일은 기본적으로 드라이브 주인만 볼 수 있습니다. 운영자가 설정을 바꾸면 링크를 가진 사람이 볼 수 있게 됩니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. 모아가 서버에 남기는 것</h2>
+    <ul>
+      <li><b>처리 기록</b>: 디스코드 메시지 ID, 처리 결과(옮김·건너뜀·실패), 짧은 메모(드라이브 파일 ID나 오류 내용).
+          같은 글을 두 번 옮기지 않으려고 남깁니다.</li>
+      <li><b>폴더 연결</b>: 디스코드 채널 ID와 드라이브 폴더 ID의 짝. 채널 이름이 바뀌어도 같은 폴더를 쓰려고 남깁니다.</li>
+      <li><b>구글 인증 정보</b>: 운영자가 허용할 때 받은 갱신 토큰. 운영자 서버의 비공개 폴더에만 둡니다.</li>
+      <li><b>동작 기록(로그)</b>: 채널·스레드 이름과 오류 내용.</li>
+      <li><b>파일 내용</b>은 올리는 동안만 임시 파일로 두고, 올리기가 끝나면 바로 지웁니다. 글 본문은 서버에 따로 저장하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. 다른 곳에 주는 정보</h2>
+    <p>모아는 정보를 팔거나 광고에 쓰지 않고, 디스코드와 구글 말고는 어디에도 보내지 않습니다.
+       AI 모델을 학습시키는 데에도 쓰지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>6. Google API 데이터의 제한적 사용</h2>
+    <p>모아가 Google API에서 받은 정보를 쓰고 다른 앱으로 옮기는 일은
+       <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>과
+       그 안의 제한적 사용(Limited Use) 요건을 따릅니다.</p>
+  </section>
+
+  <section>
+    <h2>7. 보관 기간과 삭제</h2>
+    <ul>
+      <li>처리 기록과 폴더 연결은 모아가 도는 동안 보관하며, 운영자가 모아의 데이터 폴더를 지우면 함께 사라집니다.</li>
+      <li>드라이브에 올라간 파일은 드라이브 주인의 것이며, 주인이 지울 때까지 남습니다.</li>
+      <li>구글 접근 권한은 <a href="https://myaccount.google.com/permissions">Google 계정 → 서드 파티 연결</a>에서 언제든 끊을 수 있습니다.</li>
+      <li>디스코드 서버에서 모아를 내보내면 그 서버의 글은 더 읽지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. 문의와 변경</h2>
+    <p>문의는 <a href="https://github.com/kimi94279-glitch/moa/issues">GitHub 이슈</a>로 남겨 주세요.
+       이 방침이 바뀌면 이 페이지를 고치고 시행일을 새로 적습니다.</p>
+  </section>
+
+  <section class="en">
+    <h2>Summary in English</h2>
+    <p>Moa is a self-hosted, private Discord bot. It reads messages in the channels it has been added to, uploads
+       attachments to the operator's Google Drive using only the <code>drive.file</code> scope (it can access only the
+       files and folders it created), reposts the original message text with the Drive link, and then deletes the
+       original. On its server it keeps message IDs with their processing status, channel-to-folder IDs, the Google
+       refresh token and operational logs; file contents exist only as temporary files during upload. Data is not sold,
+       used for advertising or AI training, or sent anywhere other than Discord and Google. Moa's use and transfer of
+       information received from Google APIs adheres to the
+       <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+       including the Limited Use requirements. Access can be revoked at
+       <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
+       Contact: <a href="https://github.com/kimi94279-glitch/moa/issues">GitHub issues</a>.</p>
+  </section>
+</main>
+</body>
+</html>

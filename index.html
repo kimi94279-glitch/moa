@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모아 — 디스코드 파일을 구글 드라이브로</title>
+<meta name="description" content="모아는 디스코드 채널에 올린 파일을 구글 드라이브로 옮기고 채팅에는 링크만 남기는 봇입니다.">
+<link rel="icon" href="moa.png">
+<style>
+  :root { --ink: #3b2a1e; --soft: #6b5a4c; --mint: #e3f4ec; --card: #ffffff; --line: #cfe6da; --accent: #2f7d5b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+         color: var(--ink); background: var(--mint); line-height: 1.7; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
+  header { text-align: center; margin-bottom: 32px; }
+  header img { width: 128px; height: 128px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 4px 16px rgba(47,125,91,.18); }
+  h1 { font-size: 2.4rem; margin: 12px 0 4px; letter-spacing: -0.02em; }
+  .tag { color: var(--soft); margin: 0; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; margin-bottom: 16px; }
+  h2 { font-size: 1.1rem; margin: 0 0 8px; }
+  ol, ul { margin: 0; padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  a { color: var(--accent); }
+  footer { text-align: center; color: var(--soft); font-size: .9rem; margin-top: 28px; }
+  .en { color: var(--soft); font-size: .92rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="moa.png" alt="모아 — 폴더를 안고 있는 다람쥐">
+    <h1>모아</h1>
+    <p class="tag">디스코드에 올린 파일, 구글 드라이브에 쏙</p>
+  </header>
+
+  <section>
+    <h2>모아는 이런 봇이에요</h2>
+    <p>디스코드 서버 채널에 파일이 올라오면, 모아가 그 파일을 구글 드라이브의 채널별 폴더로 옮기고
+       채팅에는 원래 글과 드라이브 링크만 남깁니다. 채팅방은 가볍게, 파일은 한곳에 모아 두려고 만들었어요.</p>
+  </section>
+
+  <section>
+    <h2>어떻게 움직이나요</h2>
+    <ol>
+      <li>모아가 들어가 있는 채널에 파일이 첨부된 글이 올라옵니다.</li>
+      <li>모아가 파일을 받아 운영자의 구글 드라이브 <b>「Discord 파일」</b> 폴더 아래, 채널 이름 폴더에 올립니다.</li>
+      <li>모든 파일이 올라가면 원래 글 내용과 드라이브 링크를 담은 글을 남기고, 그다음에 원본 글을 지웁니다.</li>
+      <li>하나라도 실패하면 원본 글은 그대로 두고 실패했다고 알립니다.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>구글 드라이브 권한</h2>
+    <p>모아는 구글 드라이브의 <code>drive.file</code> 권한만 씁니다. 모아가 직접 만든 폴더와 파일만 보고 다룰 수 있고,
+       드라이브에 있던 다른 파일은 보지 못합니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있어요.</p>
+  </section>
+
+  <section>
+    <h2>누가 쓰나요</h2>
+    <p>모아는 공개 봇이 아니라, 운영자가 자기 서버에 직접 띄워 자기 디스코드 서버에서만 쓰는 봇입니다.
+       아무나 서버에 초대할 수는 없어요.</p>
+  </section>
+
+  <section class="en">
+    <h2>In English</h2>
+    <p>Moa is a self-hosted Discord bot. When a file is posted in a channel it watches, Moa uploads the file to the
+       operator's Google Drive (one folder per channel), posts the original message text with the Drive link, and then
+       removes the original message. It uses only the <code>drive.file</code> scope, so it can see and change only the
+       files and folders it created. See the <a href="privacy.html">privacy policy</a>.</p>
+  </section>
+
+  <footer>
+    <a href="privacy.html">개인정보처리방침 · Privacy Policy</a> ·
+    <a href="https://github.com/kimi94279-glitch/moa/issues">문의</a>
+  </footer>
+</main>
+</body>
+</html>
