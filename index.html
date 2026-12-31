@@ -50,9 +50,17 @@
   </section>
 
   <section>
+    <h2>회의록도 써요</h2>
+    <p>운영자가 켜 두면, 녹음한 회의를 글로 바꾸고 결정한 것과 할 일을 정리해 회의록 채널에 올립니다.
+       안내를 읽고 동의한 사람의 말만 써요. 말을 글로 바꾸는 일과 회의록 쓰는 일은 다른 회사의 서비스에 맡기는데,
+       무엇을 어디로 보내는지는 <a href="privacy.html">개인정보처리방침</a>에 적어 두었어요.</p>
+  </section>
+
+  <section>
     <h2>구글 드라이브 권한</h2>
-    <p>모아는 구글 드라이브의 <code>drive.file</code> 권한만 씁니다. 모아가 직접 만든 폴더와 파일만 보고 다룰 수 있고,
-       드라이브에 있던 다른 파일은 보지 못합니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있어요.</p>
+    <p>모아는 운영자의 구글 드라이브에서 <code>drive.file</code> 권한만 씁니다. 모아가 직접 만든 폴더와 파일만 보고 다룰 수 있고,
+       드라이브에 있던 다른 파일은 보지 못합니다. 회의 녹음은 읽기만 하는 계정을 따로 써서, 공유받은 녹음 폴더만 봅니다.
+       자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있어요.</p>
   </section>
 
   <section>
@@ -65,8 +73,10 @@
     <h2>In English</h2>
     <p>Moa is a self-hosted Discord bot. When a file is posted in a channel it watches, Moa uploads the file to the
        operator's Google Drive (one folder per channel), posts the original message text with the Drive link, and then
-       removes the original message. It uses only the <code>drive.file</code> scope, so it can see and change only the
-       files and folders it created. See the <a href="privacy.html">privacy policy</a>.</p>
+       removes the original message. For this it uses only the <code>drive.file</code> scope, so it can see and change only the
+       files and folders it created. When the operator turns it on, Moa also writes minutes from meeting recordings, using only
+       the speech of participants who agreed; a separate read-only account sees just the shared recordings folder.
+       See the <a href="privacy.html">privacy policy</a>.</p>
   </section>
 
   <footer>

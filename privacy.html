@@ -9,7 +9,8 @@
   :root { --ink: #3b2a1e; --soft: #6b5a4c; --mint: #e3f4ec; --card: #ffffff; --line: #cfe6da; --accent: #2f7d5b; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-         color: var(--ink); background: var(--mint); line-height: 1.75; }
+         color: var(--ink); background: var(--mint); line-height: 1.75;
+         word-break: keep-all; overflow-wrap: anywhere; }
   main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
   .back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--accent); }
   .back img { width: 32px; height: 32px; border-radius: 50%; }
@@ -17,8 +18,15 @@
   .date { color: var(--soft); margin: 0 0 24px; }
   section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 24px; margin-bottom: 14px; }
   h2 { font-size: 1.08rem; margin: 0 0 8px; }
+  p { margin: 0; }
+  p + p, p + ul, ul + p, table + ul { margin-top: 10px; }
   ul { margin: 0; padding-left: 1.3em; }
   li + li { margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  tr:first-child > * { border-top: 0; }
+  th { width: 38%; padding-right: 14px; font-weight: 600; }
+  code { overflow-wrap: anywhere; }
   a { color: var(--accent); }
   .en { color: var(--soft); font-size: .93rem; }
 </style>
@@ -27,87 +35,196 @@
 <main>
   <a class="back" href="./"><img src="moa.png" alt="">모아</a>
   <h1>개인정보처리방침</h1>
-  <p class="date">시행일: 2026년 12월 12일</p>
+  <p class="date">시행일: 2027년 1월 1일</p>
 
   <section>
     <h2>1. 이 방침이 다루는 것</h2>
     <p>모아는 디스코드 채널에 올린 파일을 구글 드라이브로 옮기고 링크를 남기는 봇입니다.
-       운영자가 자기 서버에 직접 띄워 자기 디스코드 서버에서만 쓰며, 공개 봇이 아닙니다.
-       이 방침은 모아가 어떤 정보를 어떻게 다루는지 설명합니다.</p>
+       운영자가 켜 두면 녹음한 회의를 글로 바꿔 회의록도 씁니다.
+       운영자가 자기 서버에 직접 띄워 자기 디스코드 서버에서만 쓰며, 공개 봇이 아닙니다.</p>
+    <p>이 방침은 모아가 어떤 정보를 왜 다루는지, 어디로 보내고 언제 지우는지 설명합니다.</p>
   </section>
 
   <section>
-    <h2>2. 디스코드에서 다루는 정보</h2>
+    <h2>2. 파일을 옮길 때</h2>
     <ul>
-      <li>모아가 들어가 있는 채널과 스레드의 글을 읽습니다. 파일이 첨부된 글만 처리하고, 나머지 글에는 아무것도 하지 않습니다.</li>
+      <li>모아가 들어가 있는 채널과 스레드의 글을 읽습니다. 파일이 첨부된 글만 처리하고, 나머지 글은 저장하지 않습니다.</li>
       <li>첨부 파일을 받아 구글 드라이브에 올립니다.</li>
-      <li>원래 글의 본문과 드라이브 링크를 담은 글을 같은 채널에 새로 쓰고, 파일이 모두 올라간 뒤에만 원본 글을 지웁니다.
-          모아가 쓰는 글은 아무도 멘션하지 않습니다.</li>
+      <li>올린 사람, 원래 글의 본문, 드라이브 링크를 적은 글을 같은 채널에 새로 쓰고, 파일이 모두 올라간 뒤에만 원본 글을 지웁니다.
+          모아가 쓰는 글에 이름이 있어도 멘션 알림은 가지 않습니다.</li>
     </ul>
   </section>
 
   <section>
-    <h2>3. 구글 드라이브에서 다루는 정보</h2>
+    <h2>3. 회의록을 쓸 때</h2>
+    <p>운영자가 회의록 기능을 켰을 때만 일어나는 일입니다.</p>
     <ul>
-      <li>모아는 <code>https://www.googleapis.com/auth/drive.file</code> 권한만 요청합니다.
-          이 권한으로는 모아가 직접 만든 폴더와 파일만 보고 다룰 수 있고, 드라이브의 다른 파일은 보지도 고치지도 못합니다.</li>
-      <li>모아는 운영자의 드라이브에 「Discord 파일」 폴더와 채널별 하위 폴더를 만들고, 그 안에 파일을 올립니다.</li>
-      <li>구글에서 받는 정보는 모아가 만든 폴더·파일의 ID와 링크뿐입니다.</li>
-      <li>올린 파일은 기본적으로 드라이브 주인만 볼 수 있습니다. 운영자가 설정을 바꾸면 링크를 가진 사람이 볼 수 있게 됩니다.</li>
+      <li><b>녹음</b>: 모아는 직접 녹음하지 않습니다. 디스코드 회의는 녹음 봇 Craig가, 만나서 한 회의는 참석자의 휴대폰이 녹음합니다.
+          그 파일이 정해 둔 드라이브 폴더에 들어오면 모아가 받아 씁니다.</li>
+      <li><b>동의</b>: 회의록 채널의 안내 글에서 [동의해요]를 누른 사람의 말만 글로 바꿉니다.
+          동의하지 않은 사람의 소리는 녹음 원본에만 남고, 원본을 지울 때 함께 지워집니다.
+          여러 목소리가 한 파일에 섞인 녹음은 모두 동의했다고 확인한 뒤에만 글로 바꿉니다.</li>
+      <li><b>다루는 정보</b>: 회의에서 한 말(소리와 글), 디스코드 사용자 ID와 서버 별명, 회의 시각과 길이, 녹음 중에 적은 메모,
+          동의하거나 그만둔 기록.</li>
+      <li><b>쓰는 목적</b>: 회의록을 만드는 데에만 씁니다. 회의록은 회의록 채널에 올리고,
+          회의에서 한 말 전체를 적은 문서(회의 전문)는 드라이브에 둡니다.</li>
+      <li><b>번호 가리기</b>: 주민등록번호, 전화번호, 계좌번호, 카드번호처럼 모양이 정해진 번호와 이메일 주소는
+          글로 바꾼 다음 저장하거나 AI에 보내기 전에 가립니다. 기계가 찾는 것이라 놓칠 수 있고, 소리에는 그대로 남습니다.</li>
     </ul>
   </section>
 
   <section>
-    <h2>4. 모아가 서버에 남기는 것</h2>
+    <h2>4. 운영자의 AI 비서가 모아를 쓸 때</h2>
+    <p>운영자의 AI 비서(Claude 등)는 운영자가 맡긴 일을 할 때 모아를 거쳐 채널의 글과 회의록을 읽고, 글을 올리고, 채널을 정리합니다.
+       비서가 읽은 글은 그 비서를 움직이는 AI 회사로 가고, 그 회사의 방침을 따릅니다.
+       모아는 회의 전문을 비서에게 주지 않고, 드라이브 문서의 주소만 알려 줍니다.</p>
+  </section>
+
+  <section>
+    <h2>5. 구글 드라이브에서 다루는 정보</h2>
+    <ul>
+      <li>모아는 운영자의 드라이브에 <code>https://www.googleapis.com/auth/drive.file</code> 권한만 요청합니다.
+          이 권한으로는 모아가 직접 만든 폴더와 파일만 보고 다룰 수 있고, 드라이브의 다른 파일은 보지도 고치지도 못합니다.</li>
+      <li>회의 녹음은 읽기만 하는 계정을 따로 만들어 받습니다(<code>https://www.googleapis.com/auth/drive.readonly</code> 권한).
+          이 계정은 공유받은 녹음 폴더만 볼 수 있고, 파일을 고치거나 지우지 못합니다.</li>
+      <li>모아는 운영자의 드라이브에 「Discord 파일」 폴더와 채널별 하위 폴더를 만들고, 그 안에 파일을 올립니다.
+          회의 전문은 「모아 회의록」 폴더에 따로 둡니다.</li>
+      <li>구글에서 받는 정보는 모아가 만든 폴더·파일의 ID, 이름, 위치, 링크와 녹음 폴더에 든 파일뿐입니다.</li>
+      <li>올린 파일은 기본적으로 드라이브 주인만 볼 수 있습니다. 운영자가 설정을 바꾸면 링크를 가진 사람이 볼 수 있게 됩니다.
+          회의 전문은 모아가 링크로 공개하지 않으며, 운영자가 공유한 사람만 볼 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. 모아가 서버에 남기는 것</h2>
+    <p>여기서 서버는 모아가 도는 운영자의 컴퓨터를 말합니다.</p>
     <ul>
       <li><b>처리 기록</b>: 디스코드 메시지 ID, 처리 결과(옮김·건너뜀·실패), 짧은 메모(드라이브 파일 ID나 오류 내용).
-          같은 글을 두 번 옮기지 않으려고 남깁니다.</li>
-      <li><b>폴더 연결</b>: 디스코드 채널 ID와 드라이브 폴더 ID의 짝. 채널 이름이 바뀌어도 같은 폴더를 쓰려고 남깁니다.</li>
-      <li><b>구글 인증 정보</b>: 운영자가 허용할 때 받은 갱신 토큰. 운영자 서버의 비공개 폴더에만 둡니다.</li>
-      <li><b>동작 기록(로그)</b>: 채널·스레드 이름과 오류 내용.</li>
-      <li><b>파일 내용</b>은 올리는 동안만 임시 파일로 두고, 올리기가 끝나면 바로 지웁니다. 글 본문은 서버에 따로 저장하지 않습니다.</li>
+          같은 글을 두 번 옮기지 않으려고 남깁니다. 같은 파일을 또 올리지 않으려고 파일 내용으로 계산한 값(해시)도 남깁니다.</li>
+      <li><b>폴더 연결</b>: 디스코드 채널 ID와 드라이브 폴더의 ID·이름. 채널 이름이 바뀌어도 같은 폴더를 쓰려고 남깁니다.</li>
+      <li><b>동의 기록</b>: 디스코드 사용자 ID와, 어느 안내 글에 언제 동의하고 언제 그만뒀는지.</li>
+      <li><b>회의 기록</b>: 회의 시각과 길이, 녹음 파일 이름, 녹음된 사람의 사용자 ID와 별명, 녹음 중에 적은 메모, 회의록 내용,
+          회의 전문의 주소, 모아가 물었을 때 누가 어떤 단추를 눌렀는지.</li>
+      <li><b>구글 인증 정보</b>: 운영자가 허용할 때 받은 갱신 토큰과 녹음 폴더를 읽는 계정의 열쇠. 비공개 폴더에만 둡니다.</li>
+      <li><b>동작 기록(로그)</b>: 채널·스레드·파일 이름과 오류 내용.</li>
+      <li><b>파일 내용</b>은 올리는 동안만 임시 파일로 두고, 올리기가 끝나면 바로 지웁니다. 옮긴 글의 본문은 서버에 따로 저장하지 않습니다.
+          녹음과 글로 바꾼 말은 회의록을 쓰는 동안만 둡니다(9번).</li>
     </ul>
   </section>
 
   <section>
-    <h2>5. 다른 곳에 주는 정보</h2>
-    <p>모아는 정보를 팔거나 광고에 쓰지 않고, 디스코드와 구글 말고는 어디에도 보내지 않습니다.
-       AI 모델을 학습시키는 데에도 쓰지 않습니다.</p>
-  </section>
-
-  <section>
-    <h2>6. Google API 데이터의 제한적 사용</h2>
-    <p>모아가 Google API에서 받은 정보를 쓰고 다른 앱으로 옮기는 일은
-       <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>과
-       그 안의 제한적 사용(Limited Use) 요건을 따릅니다.</p>
-  </section>
-
-  <section>
-    <h2>7. 보관 기간과 삭제</h2>
+    <h2>7. 다른 곳에 보내는 정보</h2>
+    <p>모아는 정보를 팔거나 광고에 쓰지 않고, AI 모델을 학습시키는 데에도 쓰지 않습니다.
+       파일을 옮길 때는 디스코드와 구글 말고는 어디에도 보내지 않습니다.
+       회의록을 쓸 때만 아래 두 회사에 일을 맡기고, 동의한 사람의 말만 보냅니다.</p>
     <ul>
-      <li>처리 기록과 폴더 연결은 모아가 도는 동안 보관하며, 운영자가 모아의 데이터 폴더를 지우면 함께 사라집니다.</li>
-      <li>드라이브에 올라간 파일은 드라이브 주인의 것이며, 주인이 지울 때까지 남습니다.</li>
+      <li><b>리턴제로</b>(대한민국): 말소리를 글로 바꿉니다. 동의한 사람의 말소리와 함께, 이름과 용어를 제대로 알아듣도록
+          낱말 목록(동의한 사람의 서버 별명, 팀에서 쓰는 용어)을 보냅니다. 소리는 글로 바꾸고 나면 바로, 바꾼 글은 3일 안에 지웁니다.
+          <a href="https://developers.rtzr.ai/privacy">리턴제로의 방침</a></li>
+      <li><b>Anthropic</b>(미국): 번호를 가린 회의 전문을 Claude가 읽고 회의록을 씁니다. 해외로 보내는 정보라 8번에 자세히 적었습니다.</li>
+    </ul>
+    <p>두 회사 모두 이렇게 받은 내용을 AI 학습에 쓰지 않는다고 밝히고 있습니다.</p>
+    <p>Craig는 모아와 따로 도는 녹음 봇입니다. 모아가 보내는 정보는 없지만, 회의 소리는 Craig의 서버에 녹음됩니다.
+       <a href="https://craig.chat/privacy/">Craig의 방침</a></p>
+  </section>
+
+  <section>
+    <h2>8. 해외로 보내는 정보</h2>
+    <ul>
+      <li><b>받는 곳</b>: Anthropic, PBC(미국, privacy@anthropic.com)</li>
+      <li><b>보내는 정보</b>: 번호를 가린 회의 전문, 동의한 사람의 서버 별명, 회의 시각과 길이, 녹음 중에 적은 메모, 팀에서 쓰는 용어</li>
+      <li><b>때와 방법</b>: 회의를 글로 바꾼 뒤 회의록을 쓸 때, 암호화된 인터넷 통신으로 보냅니다.</li>
+      <li><b>목적</b>: 회의록 쓰기</li>
+      <li><b>보관</b>: 보통 30일 안에 지웁니다. 사용 정책을 어긴 것으로 걸린 내용은 2년까지 둘 수 있고, 법에 따라 더 오래 둘 수도 있습니다.
+          <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropic의 보관 기간</a></li>
+      <li><b>근거</b>: 본인의 동의</li>
+      <li><b>거부하려면</b>: 동의하지 않거나 안내 글에서 [그만둘래요]를 누르면 됩니다. 그 사람 말은 글로 바꾸지도, 보내지도 않습니다.
+          회의에는 똑같이 참여할 수 있습니다.</li>
+    </ul>
+    <p>디스코드와 구글은 해외 회사이고 Craig의 서버도 해외에 있습니다. 그곳에 둔 글과 파일, 녹음은 해외에 저장될 수 있습니다.
+       4번의 AI 비서를 움직이는 회사도 해외에 있을 수 있습니다(Claude는 미국).</p>
+  </section>
+
+  <section>
+    <h2>9. 보관 기간과 삭제</h2>
+    <table>
+      <tr><th>녹음<wbr>(Craig)</th><td>녹음을 켠 때부터 7일. 운영자가 Craig를 후원하면 14일입니다.</td></tr>
+      <tr><th>녹음<wbr>(드라이브)</th><td>30일. 모아에게는 지울 권한이 없어서, 30일이 지나면 모아가 알리고 운영자가 지웁니다.</td></tr>
+      <tr><th>녹음<wbr>(서버)</th><td>회의 전문을 드라이브에 저장하면 바로 지웁니다. 도중에 멈춘 회의의 것은 3일 뒤에 지웁니다.</td></tr>
+      <tr><th>글로 바꾼 말<wbr>(서버)</th><td>회의록을 올리면 바로 지웁니다. 못 올렸으면 7일 뒤에 지웁니다.</td></tr>
+      <tr><th>회의 전문<wbr>(드라이브)</th><td>1년. 지나면 모아가 휴지통에 넣고, 휴지통에서는 30일 뒤에 완전히 지워집니다.</td></tr>
+      <tr><th>회의록<wbr>(디스코드)</th><td>누가 지울 때까지 남습니다.</td></tr>
+      <tr><th>처리·동의·회의 기록<wbr>(서버)</th><td>모아가 도는 동안 보관하며, 운영자가 모아의 데이터 폴더를 지우면 함께 사라집니다.</td></tr>
+      <tr><th>동작 기록<wbr>(서버)</th><td>모아를 새 버전으로 바꾸면 지워집니다.</td></tr>
+      <tr><th>옮긴 파일<wbr>(드라이브)</th><td>드라이브 주인의 것이며, 주인이 지울 때까지 남습니다.</td></tr>
+    </table>
+    <ul>
       <li>구글 접근 권한은 <a href="https://myaccount.google.com/permissions">Google 계정 → 서드 파티 연결</a>에서 언제든 끊을 수 있습니다.</li>
       <li>디스코드 서버에서 모아를 내보내면 그 서버의 글은 더 읽지 않습니다.</li>
     </ul>
   </section>
 
   <section>
-    <h2>8. 문의와 변경</h2>
-    <p>문의는 <a href="https://github.com/kimi94279-glitch/moa/issues">GitHub 이슈</a>로 남겨 주세요.
-       이 방침이 바뀌면 이 페이지를 고치고 시행일을 새로 적습니다.</p>
+    <h2>10. 요청할 수 있는 것</h2>
+    <ul>
+      <li>회의록에 동의하지 않아도 회의는 똑같이 할 수 있습니다. 디스코드 회의는 그 사람 말만 빼고 회의록을 쓰고,
+          만나서 하는 회의는 모두 동의했을 때만 녹음합니다.</li>
+      <li>동의한 뒤에도 안내 글에서 언제든 [그만둘래요]를 누를 수 있습니다. 그때부터 그 사람 말은 글로 바꾸지 않습니다.</li>
+      <li>내 정보를 보여 달라, 고쳐 달라, 지워 달라, 그만 써 달라고 운영자에게 언제든 요청할 수 있습니다.
+          지난 회의록과 회의 전문에서 내 말을 빼 달라고도 할 수 있습니다. 법정대리인이나 위임받은 사람이 대신 요청해도 됩니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>11. 안전하게 지키는 방법</h2>
+    <ul>
+      <li>모아의 기록과 열쇠는 서버의 비공개 폴더에 둡니다. 모아를 부르는 통로는 인터넷에 바로 열어 두지 않고,
+          열쇠를 가진 프로그램만 쓸 수 있습니다.</li>
+      <li>밖으로 보내는 정보는 모두 암호화된 통신으로 보냅니다.</li>
+      <li>회의록을 쓰는 AI에게는 아무 도구도 주지 않습니다. 녹음에 어떤 말이 들어 있어도 회의록 글을 돌려주는 것 말고는 할 수 있는 일이 없습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>12. Google API 데이터의 제한적 사용</h2>
+    <p>모아가 Google API에서 받은 정보를 쓰고 다른 앱으로 옮기는 일은
+       <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>과
+       그 안의 제한적 사용(Limited Use) 요건을 따릅니다.
+       구글 드라이브에서 받은 녹음과 거기서 나온 회의 전문은 회의록을 만드는 데에만 쓰고, 그 일을 맡은 두 회사(7번)에만 보냅니다.
+       AI 모델을 만들거나 학습시키거나 개선하는 데에는 쓰지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>13. 문의와 변경</h2>
+    <ul>
+      <li>개인정보 보호는 모아 운영자가 직접 맡습니다. 같은 디스코드 서버에 있으면 운영자에게 메시지로 말해 주세요.</li>
+      <li>서버 밖에서는 <a href="https://github.com/kimi94279-glitch/moa/issues">GitHub 이슈</a>로 남겨 주세요.
+          이슈는 누구나 볼 수 있으니 이름이나 회의 내용 같은 개인정보는 적지 말아 주세요.</li>
+      <li>이 방침이 바뀌면 이 페이지를 고치고 시행일을 새로 적습니다.
+          바뀌기 전 방침은 <a href="https://github.com/kimi94279-glitch/moa/commits/main/privacy.html">고친 기록</a>에서 볼 수 있습니다.</li>
+      <li>2027년 1월 1일에 바뀐 것: 회의록 기능(3번, 7번, 8번)과 AI 비서가 글을 읽는 경우(4번)를 더했습니다.
+          보관 기간(9번), 요청할 수 있는 것(10번), 지키는 방법(11번)도 적었습니다.</li>
+    </ul>
   </section>
 
   <section class="en">
     <h2>Summary in English</h2>
     <p>Moa is a self-hosted, private Discord bot. It reads messages in the channels it has been added to, uploads
        attachments to the operator's Google Drive using only the <code>drive.file</code> scope (it can access only the
-       files and folders it created), reposts the original message text with the Drive link, and then deletes the
-       original. On its server it keeps message IDs with their processing status, channel-to-folder IDs, the Google
-       refresh token and operational logs; file contents exist only as temporary files during upload. Data is not sold,
-       used for advertising or AI training, or sent anywhere other than Discord and Google. Moa's use and transfer of
-       information received from Google APIs adheres to the
-       <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+       files and folders it created), reposts the original message text with the
+       poster's name and the Drive link, and then deletes the original.</p>
+    <p>When the operator turns on meeting minutes, Moa also downloads meeting recordings from Drive folders shared with a
+       separate read-only account (<code>drive.readonly</code> scope; the account sees nothing else and cannot change files).
+       Only the speech of participants who agreed is transcribed, by ReturnZero (RTZR, Republic of Korea). The transcript, with ID,
+       phone, account and card numbers masked, is sent to Anthropic, PBC (United States), where Claude drafts the minutes. The minutes
+       are posted to Discord and the full transcript is kept in the operator's Drive for one year. Recordings are deleted from
+       Moa's server once the transcript is saved, and the operator deletes them from Drive after 30 days. Participants may
+       decline or withdraw at any time and may ask the operator to show, correct or delete their data.</p>
+    <p>When doing work for the operator, the operator's own AI assistants (such as Claude) can read channel messages and minutes,
+       but not full transcripts, through Moa. On its server Moa keeps message IDs with their processing status, file hashes,
+       channel-to-folder IDs, consent and meeting records, Google credentials and operational logs. Moa does not sell data or
+       use it for advertising, or to create, train or improve AI models. Moa's use and transfer of information received from Google APIs
+       adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
        including the Limited Use requirements. Access can be revoked at
        <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
        Contact: <a href="https://github.com/kimi94279-glitch/moa/issues">GitHub issues</a>.</p>
